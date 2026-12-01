@@ -1,3 +1,5 @@
+> **ChessKids**: fork de Lichess Mobile orientado a preadolescentes. Ver [docs/CHESSKIDS.md](docs/CHESSKIDS.md).
+
 # Lichess Mobile
 
 Second iteration of the [Lichess mobile app](https://lichess.org/mobile).
