@@ -1,5 +1,5 @@
 name: lichess_mobile
-description: Lichess mobile app V2
+description: ChessKids - app de ajedrez para preadolescentes (fork de Lichess Mobile, GPL-3.0)
 publish_to: "none"
 
 version: 0.32.0+003200 # See README.md for details about versioning

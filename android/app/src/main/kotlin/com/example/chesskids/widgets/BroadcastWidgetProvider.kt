@@ -1,4 +1,4 @@
-package org.lichess.mobileV2.widgets
+package com.example.chesskids.widgets
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -29,8 +29,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import kotlin.concurrent.thread
-import org.lichess.mobileV2.R
-import org.lichess.mobileV2.MainActivity
+import com.example.chesskids.R
+import com.example.chesskids.MainActivity
 
 class BroadcastWidgetProvider : AppWidgetProvider() {
 

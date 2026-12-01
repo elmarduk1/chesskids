@@ -7,8 +7,14 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services")
-    id("com.google.firebase.crashlytics")
+}
+
+// ChessKids: los plugins de Firebase solo se aplican si existe un google-services.json propio
+// (generado con `flutterfire configure` en TU proyecto de Firebase). Sin el archivo, la app
+// compila igual, pero sin notificaciones push ni Crashlytics.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
 }
 
 val keystoreProperties = Properties()
@@ -18,7 +24,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "org.lichess.mobileV2"
+    namespace = "com.example.chesskids"
     // compileSdk = flutter.compileSdkVersion
     // home_widget pulls in glance-appwidget and remote-creation-android, both of which
     // declare in their AAR metadata that all dependents (including the app) must compile
@@ -36,7 +42,7 @@ android {
     defaultConfig {
         // Flag required by flutter_local_notifications package
         multiDexEnabled = true
-        applicationId = "org.lichess.mobileV2"
+        applicationId = "com.example.chesskids"
         minSdk = 26
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

@@ -1,4 +1,4 @@
-package org.lichess.mobileV2.widgets
+package com.example.chesskids.widgets
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -30,14 +30,14 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.UnknownHostException
 import kotlin.concurrent.thread
-import org.lichess.mobileV2.R
-import org.lichess.mobileV2.MainActivity
+import com.example.chesskids.R
+import com.example.chesskids.MainActivity
 
 
 class DailyPuzzleWidgetProvider : AppWidgetProvider() {
 
   companion object {
-    private const val ACTION_RETRY = "org.lichess.mobileV2.widgets.DAILY_PUZZLE_RETRY"
+    private const val ACTION_RETRY = "com.example.chesskids.widgets.DAILY_PUZZLE_RETRY"
     private const val RETRY_DELAY_MILLIS = 60 * 60 * 1000L
     private const val FETCH_ATTEMPTS = 3
   }
@@ -153,7 +153,7 @@ class DailyPuzzleWidgetProvider : AppWidgetProvider() {
     puzzleId: String?
   ): PendingIntent {
     val intent = if (puzzleId != null) {
-      Intent(Intent.ACTION_VIEW, Uri.parse("org.lichess.mobile://training/daily/$puzzleId")).apply {
+      Intent(Intent.ACTION_VIEW, Uri.parse("com.example.chesskids://training/daily/$puzzleId")).apply {
         setClass(context, MainActivity::class.java)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       }

@@ -1,4 +1,4 @@
-package org.lichess.mobileV2.widgets
+package com.example.chesskids.widgets
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -21,8 +21,8 @@ import android.util.Log
 import android.util.Xml
 import android.view.View
 import android.widget.RemoteViews
-import org.lichess.mobileV2.R
-import org.lichess.mobileV2.MainActivity
+import com.example.chesskids.R
+import com.example.chesskids.MainActivity
 import org.xmlpull.v1.XmlPullParser
 import java.io.InputStream
 import java.net.HttpURLConnection
