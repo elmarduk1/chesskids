@@ -62,12 +62,8 @@ class const LearnTabScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (bool didPop, _) {
-        if (!didPop) {
-          ref.read(currentBottomTabProvider.notifier).state = BottomTab.home;
-        }
-      },
+      // ChessKids: Aprender es la pestaña raíz, así que "atrás" sale de la app.
+      canPop: true,
       child: PlatformScaffold(
         appBar: PlatformAppBar(
           title: Text(context.l10n.learnMenu),

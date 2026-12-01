@@ -28,6 +28,13 @@ const kLichessTablebaseHost = String.fromEnvironment(
   defaultValue: 'tablebase.lichess.org',
 );
 
+/// ChessKids: activa la versión para niños (modo niño forzado, Aprender como pestaña inicial,
+/// sin blog, torneos abiertos ni emparejamiento con desconocidos en el inicio).
+///
+/// Activado por defecto. Para correr los tests originales de Lichess:
+/// `flutter test --dart-define=CHESSKIDS=false`.
+const kChessKids = bool.fromEnvironment('CHESSKIDS', defaultValue: true);
+
 const kLichessCustomUriSchemeName = 'com.example.chesskids';
 
 const kLichessClientId = 'lichess_mobile';

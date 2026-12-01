@@ -4,6 +4,7 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
@@ -124,7 +125,7 @@ class _AccountMenuScreenState()
     final account = ref.watch(accountProvider);
     final authUser = ref.watch(authControllerProvider);
     final otherAccounts = ref.watch(otherAccountsProvider).value ?? const IListConst([]);
-    final kidMode = account.value?.kid ?? false;
+    final kidMode = kChessKids || (account.value?.kid ?? false);
     final LightUser? user = account.value?.lightUser ?? authUser?.user;
     final unreadMessages = ref.watch(unreadMessagesProvider).value?.unread ?? 0;
     final unreadTeamUpdates = ref.watch(unreadTeamUpdatesCountProvider).value ?? 0;
@@ -416,7 +417,7 @@ class const AccountMenuButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final account = ref.watch(accountProvider);
-    final kidMode = account.value?.kid ?? false;
+    final kidMode = kChessKids || (account.value?.kid ?? false);
     final unreadMessages = ref.watch(unreadMessagesProvider).value?.unread ?? 0;
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
 

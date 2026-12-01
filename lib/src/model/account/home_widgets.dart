@@ -29,3 +29,10 @@ enum HomeEditableWidget(
     HomeEditableWidget.blogCarousel => l10n.blog,
   };
 }
+
+/// ChessKids: widgets del inicio que nunca se muestran (contenido o emparejamiento abierto).
+const kChessKidsHiddenHomeWidgets = {
+  HomeEditableWidget.blogCarousel,
+  HomeEditableWidget.featuredTournaments,
+  HomeEditableWidget.quickPairing,
+};

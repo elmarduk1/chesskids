@@ -90,6 +90,18 @@ no recibirás avisos de jugadas de Lichess aunque configures Firebase.
 
 ### Fase 1: identidad y seguridad (2 a 3 semanas)
 
+**Avance (rama `chesskids-base`):** listo lo de pestañas y seguridad; falta la identidad visual.
+
+- Hecho: constante `kChessKids` en `lib/src/constants.dart` (activa por defecto; se desactiva con
+  `--dart-define=CHESSKIDS=false` para correr los tests originales de Lichess).
+- Hecho: pestañas **Aprender** (inicial), Inicio, Puzzles y Más. Se quitó la pestaña TV.
+- Hecho: modo niño forzado: sin chat, mensajes, equipos ni streamers, aunque la cuenta de
+  Lichess no lo tenga activado. Se oculta la opción para desactivarlo.
+- Hecho: en Inicio no se muestran blog, torneos abiertos ni emparejamiento rápido.
+- Hecho: en Más no se muestran la búsqueda de jugadores ni el botón de donación a Lichess.
+- Pendiente: ícono, logo, colores y textos propios; renombrar "Inicio" como "Jugar".
+
+
 - Nuevo ícono, logo, paleta de colores y tipografía amigable. Tablero y piezas por defecto más
   coloridos (ya hay temas en `assets/board-thumbnails`).
 - Pestañas reordenadas en `lib/src/tab_navigation.dart` (`enum BottomTab`):

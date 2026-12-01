@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
@@ -40,7 +41,7 @@ class const MoreTabScreen({super.key}) extends ConsumerWidget {
       canPop: false,
       onPopInvokedWithResult: (bool didPop, _) {
         if (!didPop) {
-          ref.read(currentBottomTabProvider.notifier).state = BottomTab.home;
+          ref.read(currentBottomTabProvider.notifier).state = BottomTab.learn;
         }
       },
       child: PlatformScaffold(
@@ -151,17 +152,18 @@ class const _Body() extends ConsumerWidget {
             header: SettingsSectionTitle(context.l10n.community),
             hasLeading: true,
             children: [
-              ListTile(
-                leading: const Icon(Icons.groups_3_outlined),
-                title: Text(context.l10n.players),
-                enabled: isOnline,
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                onTap: () {
-                  Navigator.of(context).push(PlayerScreen.buildRoute());
-                },
-              ),
+              if (!kChessKids)
+                ListTile(
+                  leading: const Icon(Icons.groups_3_outlined),
+                  title: Text(context.l10n.players),
+                  enabled: isOnline,
+                  trailing: Theme.of(context).platform == TargetPlatform.iOS
+                      ? const CupertinoListTileChevron()
+                      : null,
+                  onTap: () {
+                    Navigator.of(context).push(PlayerScreen.buildRoute());
+                  },
+                ),
               if (authUser != null)
                 ListTile(
                   leading: const Icon(Icons.people_outline),
@@ -181,15 +183,16 @@ class const _Body() extends ConsumerWidget {
             ListSection(
               hasLeading: true,
               children: [
-                ListTile(
-                  leading: PatronIcon(color: 10, size: IconTheme.of(context).size),
-                  title: Text(context.l10n.patronDonate),
-                  subtitle: Text(context.l10n.patronBecomePatron),
-                  enabled: isOnline,
-                  onTap: () {
-                    launchUrl(Uri.parse('https://lichess.org/patron'));
-                  },
-                ),
+                if (!kChessKids)
+                  ListTile(
+                    leading: PatronIcon(color: 10, size: IconTheme.of(context).size),
+                    title: Text(context.l10n.patronDonate),
+                    subtitle: Text(context.l10n.patronBecomePatron),
+                    enabled: isOnline,
+                    onTap: () {
+                      launchUrl(Uri.parse('https://lichess.org/patron'));
+                    },
+                  ),
                 ListTile(
                   leading: const Icon(Icons.info_outline),
                   title: Text(context.l10n.about),
@@ -215,7 +218,7 @@ class const _AccountSection() extends ConsumerWidget {
     final isOnline = ref.watch(isDeviceOnlineProvider);
     final account = ref.watch(accountProvider);
     final authUser = ref.watch(authControllerProvider);
-    final kidMode = account.value?.kid ?? false;
+    final kidMode = kChessKids || (account.value?.kid ?? false);
     final unreadMessages = ref.watch(unreadMessagesProvider).value?.unread ?? 0;
     final unreadTeamUpdates = ref.watch(unreadTeamUpdatesCountProvider).value ?? 0;
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;

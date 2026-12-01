@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
@@ -245,15 +246,18 @@ class _AccountPreferencesScreenState()
               ),
               hasLeading: true,
               children: [
-                ListTile(
-                  leading: const Icon(Symbols.sentiment_satisfied),
-                  title: Text(kidMode ? context.l10n.disableKidMode : context.l10n.enableKidMode),
-                  trailing: const OpenInNewIcon(),
-                  onTap: () {
-                    _pendingKidModeRefresh = true;
-                    launchUrl(lichessUri('/account/kid'));
-                  },
-                ),
+                if (!kChessKids)
+                  ListTile(
+                    leading: const Icon(Symbols.sentiment_satisfied),
+                    title: Text(
+                      kidMode ? context.l10n.disableKidMode : context.l10n.enableKidMode,
+                    ),
+                    trailing: const OpenInNewIcon(),
+                    onTap: () {
+                      _pendingKidModeRefresh = true;
+                      launchUrl(lichessUri('/account/kid'));
+                    },
+                  ),
                 // Only set up from an account not in kid mode, so that a kid can't set it.
                 if (kidModeState.value == false)
                   ListTile(

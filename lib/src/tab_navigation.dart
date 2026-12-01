@@ -4,15 +4,15 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum BottomTab() {
+  learn,
   home,
   puzzles,
-  learn,
-  watch,
   more;
 
   String label(AppLocalizations strings) {
@@ -23,8 +23,6 @@ enum BottomTab() {
         return strings.mobilePuzzlesTab;
       case BottomTab.learn:
         return strings.learnMenu;
-      case BottomTab.watch:
-        return strings.mobileWatchTab;
       case BottomTab.more:
         return strings.more;
     }
@@ -36,8 +34,6 @@ enum BottomTab() {
         return Symbols.home_rounded;
       case BottomTab.puzzles:
         return Symbols.extension_rounded;
-      case BottomTab.watch:
-        return Symbols.live_tv_rounded;
       case BottomTab.learn:
         return Symbols.school_rounded;
       case BottomTab.more:
@@ -46,7 +42,9 @@ enum BottomTab() {
   }
 }
 
-final currentBottomTabProvider = StateProvider<BottomTab>((ref) => BottomTab.home);
+final currentBottomTabProvider = StateProvider<BottomTab>(
+  (ref) => kChessKids ? BottomTab.learn : BottomTab.home,
+);
 
 final currentNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>((ref) {
   final currentTab = ref.watch(currentBottomTabProvider);
@@ -57,8 +55,6 @@ final currentNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>((ref) {
       return puzzlesNavigatorKey;
     case BottomTab.learn:
       return learnNavigatorKey;
-    case BottomTab.watch:
-      return watchNavigatorKey;
     case BottomTab.more:
       return moreNavigatorKey;
   }
@@ -73,8 +69,6 @@ final currentRootScrollControllerProvider = Provider<ScrollController>((ref) {
       return puzzlesScrollController;
     case BottomTab.learn:
       return learnScrollController;
-    case BottomTab.watch:
-      return watchScrollController;
     case BottomTab.more:
       return moreScrollController;
   }

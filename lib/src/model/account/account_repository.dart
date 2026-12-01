@@ -1,6 +1,7 @@
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/account/account_pref_types.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_game.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
@@ -18,6 +19,7 @@ final accountProvider = FutureProvider.autoDispose<User?>((Ref ref) {
 
 /// A provider that fetches the current user's kid mode status.
 final kidModeProvider = FutureProvider.autoDispose<bool>((ref) async {
+  if (kChessKids) return true;
   final account = await ref.watch(accountProvider.future);
   return account?.kid ?? false;
 }, name: 'KidModeProvider');

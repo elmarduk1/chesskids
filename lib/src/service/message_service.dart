@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/message/message_repository.dart';
 import 'package:lichess_mobile/src/model/notifications/notifications.dart';
@@ -48,7 +49,7 @@ class MessageService(final Ref ref) {
   Future<void> _onNotificationResponse(UserId conversationId) async {
     final user = await ref.read(userRepositoryProvider).getUser(conversationId);
 
-    if (user.kid == true) {
+    if (kChessKids || user.kid == true) {
       // If the user is in kid mode, we don't open the conversation screen.
       return;
     }
